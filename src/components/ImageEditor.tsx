@@ -28,7 +28,7 @@ export const ImageEditor = ({ imageFile, onReset }: ImageEditorProps) => {
   const [paperSize, setPaperSize] = useState<PaperSize>("a4");
   const [rotation, setRotation] = useState(0);
   const [imageUrl, setImageUrl] = useState<string>("");
-  const [showPerspectiveCorrector, setShowPerspectiveCorrector] = useState(false);
+  const [showPerspectiveCorrector, setShowPerspectiveCorrector] = useState(true);
   const [currentImageFile, setCurrentImageFile] = useState<File>(imageFile);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const imageRef = useRef<HTMLImageElement>(null);
