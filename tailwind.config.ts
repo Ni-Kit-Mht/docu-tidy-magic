@@ -47,6 +47,11 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        scan: {
+          bg: "hsl(var(--scan-bg))",
+          border: "hsl(var(--scan-border))",
+          success: "hsl(var(--scan-success))",
+        },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",
