@@ -8,8 +8,9 @@ import {
   SelectValue,
 } from "./ui/select";
 import { Slider } from "./ui/slider";
-import { RotateCw, Download, Wand2 } from "lucide-react";
+import { RotateCw, Download, Wand2, Maximize2 } from "lucide-react";
 import { toast } from "sonner";
+import { PerspectiveCorrector } from "./PerspectiveCorrector";
 
 interface ImageEditorProps {
   imageFile: File;
@@ -27,17 +28,19 @@ export const ImageEditor = ({ imageFile, onReset }: ImageEditorProps) => {
   const [paperSize, setPaperSize] = useState<PaperSize>("a4");
   const [rotation, setRotation] = useState(0);
   const [imageUrl, setImageUrl] = useState<string>("");
+  const [showPerspectiveCorrector, setShowPerspectiveCorrector] = useState(false);
+  const [currentImageFile, setCurrentImageFile] = useState<File>(imageFile);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const imageRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
-    const url = URL.createObjectURL(imageFile);
+    const url = URL.createObjectURL(currentImageFile);
     setImageUrl(url);
 
     return () => {
       URL.revokeObjectURL(url);
     };
-  }, [imageFile]);
+  }, [currentImageFile]);
 
   useEffect(() => {
     if (imageUrl && canvasRef.current) {
@@ -119,6 +122,26 @@ export const ImageEditor = ({ imageFile, onReset }: ImageEditorProps) => {
     });
   };
 
+  const handlePerspectiveCorrected = (correctedBlob: Blob) => {
+    const file = new File([correctedBlob], "corrected.png", { type: "image/png" });
+    setCurrentImageFile(file);
+    setShowPerspectiveCorrector(false);
+    toast.success("Perspective correction applied");
+  };
+
+  if (showPerspectiveCorrector) {
+    const size = PAPER_SIZES[paperSize];
+    return (
+      <PerspectiveCorrector
+        imageFile={currentImageFile}
+        onCorrected={handlePerspectiveCorrected}
+        onCancel={() => setShowPerspectiveCorrector(false)}
+        targetWidth={size.width}
+        targetHeight={size.height}
+      />
+    );
+  }
+
   return (
     <div className="w-full max-w-6xl mx-auto space-y-6">
       <div className="flex flex-wrap items-center gap-4">
@@ -131,6 +154,15 @@ export const ImageEditor = ({ imageFile, onReset }: ImageEditorProps) => {
             <SelectItem value="4x6">{PAPER_SIZES["4x6"].label}</SelectItem>
           </SelectContent>
         </Select>
+
+        <Button 
+          onClick={() => setShowPerspectiveCorrector(true)} 
+          variant="default"
+          className="bg-accent hover:bg-accent/90"
+        >
+          <Maximize2 className="w-4 h-4 mr-2" />
+          Perspective Correction
+        </Button>
 
         <Button onClick={handleAutoCorrect} variant="secondary">
           <Wand2 className="w-4 h-4 mr-2" />
