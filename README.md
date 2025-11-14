@@ -1,73 +1,145 @@
-# Welcome to your Lovable project
+# Docu-Tidy-Magic
 
-## Project info
+[![GitHub Pages](https://img.shields.io/badge/GitHub-Pages-blue?logo=github)](https://ni-kit-mht.github.io/docu-tidy-magic)
 
-**URL**: https://lovable.dev/projects/430ece3c-cd67-4895-9fda-7c688f733024
+**Docu-Tidy-Magic** lets users upload photos of documents and automatically applies **perspective correction**, converting them into clean **A4** or **4x6 inch** outputs. Perfect for scanning notes, receipts, or papers.
 
-## How can I edit this code?
+---
 
-There are several ways of editing your application.
+## 🚀 Features
 
-**Use Lovable**
+- Upload multiple photos.
+- Automatic perspective correction.
+- Crop & resize to **A4** or **4x6 inch**.
+- Instant preview before saving.
+- Works fully in-browser.
+- Easy deployment with GitHub Pages.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/430ece3c-cd67-4895-9fda-7c688f733024) and start prompting.
+---
 
-Changes made via Lovable will be committed automatically to this repo.
+## 📂 Project Structure
 
-**Use your preferred IDE**
+<div style="display:inline-block; border:1px solid #d0d7de; border-radius:8px; overflow:hidden; margin:16px 0; font-family:ui-monospace, Menlo, monospace; background:#fff;">
+  <div style="background:#f6f8fa; padding:8px 14px; font-size:13px; font-weight:500; color:#444; border-bottom:1px solid #e2e5e9; white-space:nowrap;">
+    package.json
+  </div>
+  <pre><code>{
+  "name": "vite_react_shadcn_ts",
+  "homepage": "https://ni-kit-mht.github.io/docu-tidy-magic",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:dev": "vite build --mode development",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d dist"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}</code></pre>
+</div>
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+<div style="display:inline-block; border:1px solid #d0d7de; border-radius:8px; overflow:hidden; margin:16px 0; font-family:ui-monospace, Menlo, monospace; background:#fff;">
+  <div style="background:#f6f8fa; padding:8px 14px; font-size:13px; font-weight:500; color:#444; border-bottom:1px solid #e2e5e9; white-space:nowrap;">
+    App.tsx
+  </div>
+  <pre><code>import Index from "./pages/Index";
+import NotFound from "./pages/NotFound";
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+const App = () =&gt; (
+  &lt;Toaster /&gt;
+  &lt;Sonner /&gt;
+  &lt;BrowserRouter&gt;
+    &lt;Routes&gt;
+      &lt;Route path="/" element={&lt;Index /&gt;} /&gt;
+      &lt;Route path="/docu-tidy-magic/" element={&lt;Index /&gt;} /&gt;
+      &lt;Route path="/docu-tidy-magic" element={&lt;Index /&gt;} /&gt;
+      {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+      &lt;Route path="*" element={&lt;NotFound /&gt;} /&gt;
+    &lt;/Routes&gt;
+  &lt;/BrowserRouter&gt;
+);
 
-Follow these steps:
+export default App;</code></pre>
+</div>
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+<div style="display:inline-block; border:1px solid #d0d7de; border-radius:8px; overflow:hidden; margin:16px 0; font-family:ui-monospace, Menlo, monospace; background:#fff;">
+  <div style="background:#f6f8fa; padding:8px 14px; font-size:13px; font-weight:500; color:#444; border-bottom:1px solid #e2e5e9; white-space:nowrap;">
+    vite.config.ts
+  </div>
+  <pre><code>import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react-swc";
+import path from "path";
+import { componentTagger } from "lovable-tagger";
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+export default defineConfig(({ mode }) =&gt; ({
+  server: {
+    host: "::",
+    port: 8080,
+  },
 
-# Step 3: Install the necessary dependencies.
-npm i
+  // ⭐ ADD THIS LINE for GitHub Pages
+  base: "/docu-tidy-magic/",
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+  plugins: [react(), mode === "development" &amp;&amp; componentTagger()].filter(Boolean),
+  resolve: {
+    alias: {
+      "@": path.resolve(__dirname, "./src"),
+    },
+  },
+}));</code></pre>
+</div>
+
+---
+
+## 💻 Setup & Run Locally
+
+```bash
+git clone https://github.com/ni-kit-mht/docu-tidy-magic.git
+cd docu-tidy-magic
+npm install
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+Open your browser at: [http://localhost:8080](http://localhost:8080)
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+---
 
-**Use GitHub Codespaces**
+## 📦 Build & Deploy
+```bash
+npm run build
+npm run deploy
+```
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## 🎨 Usage
 
-## What technologies are used for this project?
+1. Click **“+”** to add photos.
+2. Automatic perspective correction is applied.
+3. Choose **A4** or **4x6 inch** output.
+4. Preview & save the corrected document.
 
-This project is built with:
+---
+
+## 🔧 Tech Stack
 
 - Vite
-- TypeScript
 - React
-- shadcn-ui
-- Tailwind CSS
+- shadcn/ui
+- Sonner
+- gh-pages
 
-## How can I deploy this project?
+---
 
-Simply open [Lovable](https://lovable.dev/projects/430ece3c-cd67-4895-9fda-7c688f733024) and click on Share -> Publish.
+## 📄 License
 
-## Can I connect a custom domain to my Lovable project?
+MIT License © Dharmanarayan Mehta
 
-Yes, you can!
+---
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+## 🔗 Demo
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+[Live Demo on GitHub Pages](https://ni-kit-mht.github.io/docu-tidy-magic)
